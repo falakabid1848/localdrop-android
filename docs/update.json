@@ -1,0 +1,8 @@
+{
+  "minVersionCode": 1,
+  "latestVersionCode": 1,
+  "forceUpdate": false,
+  "title": "Update Required",
+  "message": "A new version of LocalDrop is available on Google Play. Please update to continue.",
+  "storeUrl": "https://play.google.com/store/apps/details?id=org.localsend.android"
+}
