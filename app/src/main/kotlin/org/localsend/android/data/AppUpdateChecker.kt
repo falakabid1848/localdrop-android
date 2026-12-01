@@ -42,7 +42,8 @@ object AppUpdateChecker {
      *   "storeUrl": "https://play.google.com/store/apps/details?id=org.localsend.android"
      * }
      */
-    const val UPDATE_DASHBOARD_JSON_URL = ""
+    const val UPDATE_DASHBOARD_JSON_URL =
+        "https://raw.githubusercontent.com/falakabid1848/localdrop-android/main/docs/update.json"
 
     private val json = Json { ignoreUnknownKeys = true }
 
