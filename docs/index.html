@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LocalDrop Admin • Force Update Dashboard</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: rgba(22, 30, 46, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --teal: #14b8a6;
+      --teal2: #0d9488;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #132a33 0%, var(--bg) 55%);
+      color: var(--text);
+      margin: 0;
+      padding: 28px 16px 60px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { width: 100%; max-width: 900px; }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal), #0284c7);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; color: #fff;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .pill {
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #5eead4; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: 1.3fr 0.9fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    h2 { margin: 0 0 16px; font-size: 16px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+    input[type="text"], input[type="number"], input[type="password"], textarea {
+      width: 100%;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn {
+      background: var(--teal2);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--teal); }
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: rgba(148, 163, 184, 0.24); }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #5eead4;
+      min-height: 18px;
+    }
+    .phone-dialog {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 8px;
+    }
+    .phone-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .phone-msg { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px; }
+    .phone-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      overflow: auto;
+      color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">L</div>
+        <div>
+          <h1>LocalDrop Update Dashboard</h1>
+          <div class="sub">Control app Force Updates from GitHub</div>
+        </div>
+      </div>
+      <span class="pill">falakabid1848/localdrop-android</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Update Settings</h2>
+        <div class="row">
+          <div>
+            <label for="minVersionCode">Min Version Code</label>
+            <input id="minVersionCode" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label for="latestVersionCode">Latest Version Code</label>
+            <input id="latestVersionCode" type="number" min="1" value="1" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:600;font-size:14px">Force Update</div>
+            <div style="font-size:12px;color:var(--muted)">Block older versions until updated on Play Store</div>
+          </div>
+          <input id="forceUpdate" type="checkbox" style="width:20px;height:20px;accent-color:var(--teal)" />
+        </div>
+
+        <label for="title">Dialog Title</label>
+        <input id="title" type="text" value="Update Required" />
+
+        <label for="message">Dialog Message</label>
+        <textarea id="message">A new version of LocalDrop is available on Google Play. Please update to continue.</textarea>
+
+        <label for="storeUrl">Google Play Store URL</label>
+        <input id="storeUrl" type="text" value="https://play.google.com/store/apps/details?id=org.localsend.android" />
+
+        <label for="ghToken">GitHub Token (optional, for 1-click publish from browser)</label>
+        <input id="ghToken" type="password" placeholder="ghp_... (saved only in your browser)" />
+
+        <div class="btn-row">
+          <button class="btn" type="button" onclick="publishToGitHub()">Publish to GitHub</button>
+          <button class="btn btn-secondary" type="button" onclick="copyJson()">Copy JSON</button>
+          <a class="btn btn-secondary" href="https://github.com/falakabid1848/localdrop-android/edit/main/docs/update.json" target="_blank">Edit on GitHub</a>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Live App Dialog Preview</h2>
+        <div class="phone-dialog">
+          <div id="prevTitle" class="phone-title">Update Required</div>
+          <div id="prevMsg" class="phone-msg">A new version of LocalDrop is available on Google Play. Please update to continue.</div>
+          <div class="phone-actions">
+            <button id="prevLater" class="btn btn-secondary" type="button">Later</button>
+            <button class="btn" type="button">Update Now</button>
+          </div>
+        </div>
+
+        <h2 style="margin-top:20px">Generated update.json</h2>
+        <pre id="jsonPreview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'falakabid1848/localdrop-android';
+    const FILE_PATH = 'docs/update.json';
+    const RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/${FILE_PATH}`;
+
+    const fields = ['minVersionCode', 'latestVersionCode', 'forceUpdate', 'title', 'message', 'storeUrl'];
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener('input', renderPreview);
+      document.getElementById(id).addEventListener('change', renderPreview);
+    });
+
+    const savedToken = localStorage.getItem('localdrop_gh_token');
+    if (savedToken) document.getElementById('ghToken').value = savedToken;
+
+    function buildPayload() {
+      return {
+        minVersionCode: Number(document.getElementById('minVersionCode').value) || 1,
+        latestVersionCode: Number(document.getElementById('latestVersionCode').value) || 1,
+        forceUpdate: document.getElementById('forceUpdate').checked,
+        title: document.getElementById('title').value.trim() || 'Update Available',
+        message: document.getElementById('message').value.trim(),
+        storeUrl: document.getElementById('storeUrl').value.trim()
+      };
+    }
+
+    function renderPreview() {
+      const p = buildPayload();
+      document.getElementById('prevTitle').textContent = p.title;
+      document.getElementById('prevMsg').textContent = p.message;
+      document.getElementById('prevLater').style.display = p.forceUpdate ? 'none' : 'inline-flex';
+      document.getElementById('jsonPreview').textContent = JSON.stringify(p, null, 2);
+    }
+
+    async function loadCurrent() {
+      try {
+        const res = await fetch(RAW_URL + '?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById('minVersionCode').value = data.minVersionCode ?? 1;
+        document.getElementById('latestVersionCode').value = data.latestVersionCode ?? 1;
+        document.getElementById('forceUpdate').checked = Boolean(data.forceUpdate);
+        if (data.title) document.getElementById('title').value = data.title;
+        if (data.message) document.getElementById('message').value = data.message;
+        if (data.storeUrl) document.getElementById('storeUrl').value = data.storeUrl;
+        renderPreview();
+      } catch (_) {}
+    }
+
+    function copyJson() {
+      navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
+      setStatus('Copied update.json to clipboard.');
+    }
+
+    async function publishToGitHub() {
+      const token = document.getElementById('ghToken').value.trim();
+      if (!token) {
+        setStatus('Enter a GitHub Personal Access Token (repo scope) or use "Edit on GitHub".');
+        return;
+      }
+      localStorage.setItem('localdrop_gh_token', token);
+      setStatus('Publishing to GitHub...');
+
+      const apiUrl = `https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`;
+      try {
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        let sha;
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(buildPayload(), null, 2) + '\n')));
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Update LocalDrop force-update config via web dashboard',
+            content,
+            sha
+          })
+        });
+        if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+        setStatus('Published! App clients will pick up the update on next launch.');
+      } catch (err) {
+        setStatus('Publish failed: ' + err.message);
+      }
+    }
+
+    function setStatus(msg) {
+      document.getElementById('status').textContent = msg;
+    }
+
+    renderPreview();
+    loadCurrent();
+  </script>
+</body>
+</html>
